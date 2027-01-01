@@ -1,4 +1,5 @@
-"""Execute EDA with the active environment, independent of launch directory."""
+"""Execute a project notebook with the active Python environment."""
+import argparse
 import json
 import os
 from pathlib import Path
@@ -12,6 +13,12 @@ from jupyter_client.kernelspec import KernelSpecManager
 
 def main():
     root = Path(__file__).resolve().parents[1]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('notebook', nargs='?', default='notebooks/01_eda.ipynb')
+    args = parser.parse_args()
+    path = (root / args.notebook).resolve()
+    if not path.is_relative_to(root / 'notebooks') or path.suffix != '.ipynb':
+        parser.error('Choose a notebook under notebooks/.')
     runtime = root / '.venv' / 'notebook_runtime'
     spec_dir = runtime / 'kernels' / 'alberta-demand'
     spec_dir.mkdir(parents=True, exist_ok=True)
@@ -21,7 +28,6 @@ def main():
     }))
     os.environ.setdefault('MPLCONFIGDIR', str(runtime / 'matplotlib'))
     os.environ.setdefault('IPYTHONDIR', str(runtime / 'ipython'))
-    path = root / 'notebooks' / '01_eda.ipynb'
     notebook = nbformat.read(path, as_version=4)
     client = NotebookClient(
         notebook, timeout=180, kernel_name='alberta-demand',
