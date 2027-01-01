@@ -1,0 +1,70 @@
+{
+  "model": "Ridge",
+  "alpha": 10.0,
+  "tuning": "none; fixed in advance",
+  "source_file": "aeso_2020_jul2025.csv",
+  "source_sha256": "6fbd272eb2db3638e86b22fa7965474cbcb91a946257abef232529db0c5f62da",
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0"
+  },
+  "publication_delay_hours": 2.0,
+  "feature_columns": [
+    "hour",
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "previous_week_mw",
+    "recent_mean_24h_mw",
+    "recent_mean_168h_mw"
+  ],
+  "forecast_contract": "Midnight local origin; every interval of next local day; 23/24/25 hours",
+  "missing_features": "No imputation; exclude incomplete training rows and report missing predictions",
+  "peak_threshold_mw": 10860.1,
+  "peak_definition": "2021\u20132022 90th percentile; retrospective evaluation label only, never a model feature",
+  "folds": [
+    {
+      "fold": "2023Q1",
+      "refit_origin_utc": "2023-01-01 07:00:00+00:00",
+      "label_available_through_utc": "2023-01-01 05:00:00+00:00",
+      "latest_training_interval_end_utc": "2023-01-01 05:00:00+00:00",
+      "training_rows": 17326,
+      "validation_hours": 2159,
+      "ridge_predictions": 2159,
+      "excluded_training_rows": 194
+    },
+    {
+      "fold": "2023Q2",
+      "refit_origin_utc": "2023-04-01 06:00:00+00:00",
+      "label_available_through_utc": "2023-04-01 04:00:00+00:00",
+      "latest_training_interval_end_utc": "2023-04-01 04:00:00+00:00",
+      "training_rows": 19485,
+      "validation_hours": 2184,
+      "ridge_predictions": 2184,
+      "excluded_training_rows": 194
+    },
+    {
+      "fold": "2023Q3",
+      "refit_origin_utc": "2023-07-01 06:00:00+00:00",
+      "label_available_through_utc": "2023-07-01 04:00:00+00:00",
+      "latest_training_interval_end_utc": "2023-07-01 04:00:00+00:00",
+      "training_rows": 21669,
+      "validation_hours": 2208,
+      "ridge_predictions": 2208,
+      "excluded_training_rows": 194
+    },
+    {
+      "fold": "2023Q4",
+      "refit_origin_utc": "2023-10-01 06:00:00+00:00",
+      "label_available_through_utc": "2023-10-01 04:00:00+00:00",
+      "latest_training_interval_end_utc": "2023-10-01 04:00:00+00:00",
+      "training_rows": 23877,
+      "validation_hours": 2209,
+      "ridge_predictions": 2209,
+      "excluded_training_rows": 194
+    }
+  ],
+  "holdout": "2024 demand excluded before all features, statistics, fitting and scoring"
+}
