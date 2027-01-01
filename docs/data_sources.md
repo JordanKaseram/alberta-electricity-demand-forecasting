@@ -12,13 +12,13 @@ The downloaded file's headers explicitly identify `Date_Begin_GMT` and `Date_Beg
 
 `ACTUAL_AIL` is the target; other columns are generation asset identifiers, pool prices, forecasts and interties. Their units are not needed for this foundation and are not assumed. The source page describes generation metered volumes for generators greater than 5 MW and says April–July 2025 volumes are not finalized; that note does not establish publication latency or revision history for AIL. Do not use other actual columns as future predictors.
 
-`reports/data_quality.json` lists actual column names and inferred pandas types, raw timestamp coverage, selected-column units, development missingness, UTC duplicates, expected-grid gaps/off-grid records, repeated local wall hours, short/long local days and suspicious demand rows. A broad <=0 or >20,000 MW rule flags obvious concerns without removing them; it is not exhaustive anomaly detection. Non-numeric target values become missing and are flagged; bytes remain unchanged. Full raw data remain local and ignored by Git. SHA-256 identifies the exact extract.
+Notebook 01 checks development missingness, UTC duplicates, expected-grid gaps, repeated local hours, local day lengths and suspicious demand without deleting observations. The earlier standalone `reports/data_quality.json` generator is not present on this branch. The demand-only package independently checks development timestamp consistency, duplicates, hourly alignment and numeric demand. Missing observations remain missing; its recent means require complete UTC windows.
 
 ## Download and manual fallback
 
-From repository root: `alberta-demand download`. The downloader refuses overwrites, validates the required headers, writes atomically after validation, and never fabricates replacement data. Network policies may require approving internet access.
+Open the AESO request page above, click **Hourly Metered Volumes and Pool Price and AIL – 2020 to 2025**, and save the original CSV as `data/raw/aeso_2020_jul2025.csv`. Do not open and resave it with Excel. This branch uses local files rather than a download command. Never fabricate data if source access fails.
 
-If access fails: open the AESO request page above, click the **2020 to 2025** link, save the CSV unchanged as `data/raw/aeso_2020_jul2025.csv` (do not open and resave with Excel). Then run `alberta-demand run --input data/raw/aeso_2020_jul2025.csv`. Any other local path is accepted through `--input`. HTML error pages, missing required columns, malformed timestamps and inconsistent UTC/local timestamps fail visibly. Duplicates are reported, then evaluation refuses them rather than silently deduplicating.
+After installing the package with `python -m pip install -e '.[dev]'`, run `alberta-demand --input data/raw/aeso_2020_jul2025.csv`. Any original local path can be supplied through `--input`. Missing columns, malformed timestamps, conflicting development UTC/local timestamps, non-numeric demand and duplicate development timestamps fail visibly. The loader excludes 2024 demand before feature engineering, training or evaluation. `reports/demand_only/protocol.json` records the source-file SHA-256 and the experiment environment; hashing raw bytes is provenance, not holdout analysis.
 
 ## Weather later
 
